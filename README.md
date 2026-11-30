@@ -44,7 +44,7 @@ queue/queue.json (approved items) ──► GitHub Actions 19:07 TR daily
 ## Daily operation
 
 - Approving content = changing `status` to `approved` and setting `approved_at` in `queue/queue.json`.
-- The token is refreshed automatically on the 1st and 15th of each month.
+- The token is refreshed automatically on the 10th and 25th of each month (needs `GH_SECRETS_TOKEN`).
 - If a run prints `STOPPED FOR REVIEW`, check Instagram before re-running.
 
 ## Local commands
