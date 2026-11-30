@@ -1,0 +1,67 @@
+name: Publish approved Reel
+
+on:
+  schedule:
+    # 16:07 UTC = 19:07 Europe/Istanbul, once a day. The publisher itself enforces max 1/day.
+    - cron: "7 16 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = render only, status = check token/account, publish = post next approved Reel"
+        required: true
+        type: choice
+        default: status
+        options: [preview, status, publish]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-publisher
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r requirements.txt
+
+      - name: Run tests
+        run: .venv/bin/python -m unittest discover -s tests -t . -v
+
+      - name: Run publisher
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_USERNAME: ${{ vars.IG_USERNAME }}
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+        run: .venv/bin/python publisher/main.py "$MODE"
+
+      - name: Upload preview
+        if: ${{ inputs.mode == 'preview' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reel-preview
+          path: preview/
+          retention-days: 7
+          if-no-files-found: warn

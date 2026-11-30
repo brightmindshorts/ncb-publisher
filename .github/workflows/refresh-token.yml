@@ -1,0 +1,27 @@
+name: Refresh Instagram token
+
+on:
+  schedule:
+    # Long-lived Instagram tokens last ~60 days; refresh on the 1st and 15th of every month.
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Refresh token and store it as the IG_ACCESS_TOKEN secret
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_USERNAME: ${{ vars.IG_USERNAME }}
+          # Fine-grained personal access token limited to this repository, permission "Secrets: read and write".
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: python3 publisher/main.py refresh

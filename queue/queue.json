@@ -1,0 +1,346 @@
+{
+  "schema": "ncb-queue/1",
+  "notes": "Only items with status 'approved' and an approved_at timestamp are ever published. New items start as 'pending_review'.",
+  "items": [
+    {
+      "id": "NCB-005",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO SEND",
+        "\"ON MY WAY\""
+      ],
+      "stamp": {
+        "text": "SENT",
+        "subtitle": "BY: YOUR THUMBS",
+        "angle": -6
+      },
+      "rows": [
+        {
+          "label": "Message sent",
+          "value": "\"On my way!\"",
+          "color": "ink"
+        },
+        {
+          "label": "Actual location",
+          "value": "Still in bed",
+          "color": "red"
+        },
+        {
+          "label": "Current activity",
+          "value": "\"Shower started.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-005: \"On my way\" sent at 7:40 PM.\nThe applicant was, technically, on their way to the shower.\n\n#relatable #latepeople #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-006",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO BUY",
+        "ONLY 3 ITEMS"
+      ],
+      "stamp": {
+        "text": "APPROVED",
+        "subtitle": "BY: THE SNACK AISLE",
+        "angle": 5
+      },
+      "rows": [
+        {
+          "label": "Shopping list",
+          "value": "Milk, eggs, bread",
+          "color": "ink"
+        },
+        {
+          "label": "Items bought",
+          "value": "27",
+          "color": "red"
+        },
+        {
+          "label": "Milk",
+          "value": "\"Forgot it.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-006: three items requested, twenty-seven items approved.\nThe milk remains at large.\n\n#relatable #groceryshopping #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-007",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "APPLICATION TO START",
+        "THE GYM ON MONDAY"
+      ],
+      "stamp": {
+        "text": "PENDING",
+        "subtitle": "SINCE: 2019",
+        "angle": -5
+      },
+      "rows": [
+        {
+          "label": "Submitted",
+          "value": "Every Sunday",
+          "color": "ink"
+        },
+        {
+          "label": "Times approved",
+          "value": "312",
+          "color": "red"
+        },
+        {
+          "label": "Gym visits",
+          "value": "\"Next Monday.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-007 has been resubmitted for the 312th Monday in a row.\nThe Bureau admires the consistency.\n\n#relatable #gymmotivation #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-008",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO REPLY",
+        "\"LATER\""
+      ],
+      "stamp": {
+        "text": "FILED",
+        "subtitle": "UNDER: EMOTIONAL ADMIN",
+        "angle": 6
+      },
+      "rows": [
+        {
+          "label": "Message received",
+          "value": "3 weeks ago",
+          "color": "ink"
+        },
+        {
+          "label": "Reply written",
+          "value": "In your head",
+          "color": "red"
+        },
+        {
+          "label": "Reply sent",
+          "value": "\"Any day now.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-008: reply drafted mentally, revised mentally, never sent.\nThe Bureau has filed it with the others.\n\n#relatable #textingback #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-009",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO SAVE",
+        "MONEY THIS MONTH"
+      ],
+      "stamp": {
+        "text": "DENIED",
+        "subtitle": "BY: \"FREE SHIPPING\"",
+        "angle": -6
+      },
+      "rows": [
+        {
+          "label": "Budget plan",
+          "value": "Very strict",
+          "color": "ink"
+        },
+        {
+          "label": "Day 3 status",
+          "value": "Cart: 14 items",
+          "color": "red"
+        },
+        {
+          "label": "Reason",
+          "value": "\"It was on sale.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-009 was denied on day three.\nThe budget did not survive contact with free shipping.\n\n#relatable #budgeting #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-010",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO TAKE",
+        "ONE QUICK PHOTO"
+      ],
+      "stamp": {
+        "text": "APPROVED",
+        "subtitle": "BY: THE FRONT CAMERA",
+        "angle": 5
+      },
+      "rows": [
+        {
+          "label": "Photos needed",
+          "value": "1",
+          "color": "ink"
+        },
+        {
+          "label": "Photos taken",
+          "value": "214",
+          "color": "red"
+        },
+        {
+          "label": "Photos posted",
+          "value": "\"None. Lighting.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-010: one photo requested, 214 taken, zero approved by the applicant.\nThe lighting has been blamed.\n\n#relatable #selfie #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-011",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "APPLICATION TO LEAVE",
+        "THE PARTY EARLY"
+      ],
+      "stamp": {
+        "text": "PROCESSING",
+        "subtitle": "GOODBYE 1 OF 14",
+        "angle": -5
+      },
+      "rows": [
+        {
+          "label": "Planned exit",
+          "value": "11:00 PM",
+          "color": "ink"
+        },
+        {
+          "label": "Actually left",
+          "value": "1:40 AM",
+          "color": "red"
+        },
+        {
+          "label": "Status",
+          "value": "\"Saying bye...\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-011: early exit approved at 11 PM.\nThe goodbye process completed at 1:40 AM.\n\n#relatable #partytime #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-012",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO",
+        "CLEAN MY ROOM"
+      ],
+      "stamp": {
+        "text": "APPROVED",
+        "subtitle": "BY: NOSTALGIA",
+        "angle": 6
+      },
+      "rows": [
+        {
+          "label": "Cleaning started",
+          "value": "2:00 PM",
+          "color": "ink"
+        },
+        {
+          "label": "Found",
+          "value": "Old photo album",
+          "color": "red"
+        },
+        {
+          "label": "Progress",
+          "value": "\"0% (emotional)\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-012: room cleaning approved at 2 PM.\nAt 2:04 PM the applicant found an old photo album. Progress has been emotional.\n\n#relatable #cleaning #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-013",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO BE",
+        "PRODUCTIVE TODAY"
+      ],
+      "stamp": {
+        "text": "APPROVED",
+        "subtitle": "PARTIALLY",
+        "angle": -6
+      },
+      "rows": [
+        {
+          "label": "Tasks planned",
+          "value": "9",
+          "color": "ink"
+        },
+        {
+          "label": "Tasks completed",
+          "value": "1",
+          "color": "red"
+        },
+        {
+          "label": "That task",
+          "value": "\"New to-do list.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-013: productivity partially approved.\nOne task was completed. It was writing a better to-do list.\n\n#relatable #productivity #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "NCB-014",
+      "status": "approved",
+      "approved_at": "2026-11-30T22:30:39+03:00",
+      "title": [
+        "REQUEST TO ORDER",
+        "\"SOMETHING LIGHT\""
+      ],
+      "stamp": {
+        "text": "APPROVED",
+        "subtitle": "BY: THE COMBO MENU",
+        "angle": 5
+      },
+      "rows": [
+        {
+          "label": "Ordered",
+          "value": "A salad",
+          "color": "ink"
+        },
+        {
+          "label": "Also ordered",
+          "value": "Fries, dessert",
+          "color": "red"
+        },
+        {
+          "label": "Reasoning",
+          "value": "\"It balances out.\"",
+          "color": "ink"
+        }
+      ],
+      "footer": "Context: unavailable.",
+      "caption": "Form NCB-014: \"something light\" approved.\nThe salad arrived with fries, dessert and a strong sense of balance.\n\n#relatable #foodie #funnymemes #nocontext",
+      "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    }
+  ]
+}
