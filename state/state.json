@@ -12,12 +12,13 @@
       "published_at": "2026-12-02T16:49:58.281364+03:00"
     },
     "NCB-006": {
-      "status": "creating",
+      "status": "container",
       "ig_user_id": "17841478202065070",
       "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/5189e1101398355e03cd1b4543ad4b62082bf406/media/NCB-006/reel.mp4",
       "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/5189e1101398355e03cd1b4543ad4b62082bf406/media/NCB-006/cover.jpg",
       "caption": "Form NCB-006: three items requested, twenty-seven items approved.\nThe milk remains at large.\n\n#relatable #groceryshopping #funnymemes #nocontext",
-      "rendered_at": "2026-12-03T21:04:10.041431+03:00"
+      "rendered_at": "2026-12-03T21:04:10.041431+03:00",
+      "container": "17907613470606736"
     }
   }
 }
