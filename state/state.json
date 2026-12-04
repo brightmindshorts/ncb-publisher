@@ -23,13 +23,15 @@
       "published_at": "2026-12-03T21:04:53.034146+03:00"
     },
     "NCB-007": {
-      "status": "publishing",
+      "status": "done",
       "ig_user_id": "17841478202065070",
       "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/e2fc65e4286777fde0bc8b6751cee52c5a153845/media/NCB-007/reel.mp4",
       "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/e2fc65e4286777fde0bc8b6751cee52c5a153845/media/NCB-007/cover.jpg",
       "caption": "Form NCB-007 has been resubmitted for the 312th Monday in a row.\nThe Bureau admires the consistency.\n\n#relatable #gymmotivation #funnymemes #nocontext",
       "rendered_at": "2026-12-05T02:10:43.832667+03:00",
-      "container": "17907773892606736"
+      "container": "17907773892606736",
+      "media_id": "18133257622855366",
+      "published_at": "2026-12-05T02:11:13.110663+03:00"
     }
   }
 }
