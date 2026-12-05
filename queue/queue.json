@@ -466,9 +466,10 @@
       "media_type": "IMAGE",
       "scheduled_at": "2026-12-06T12:30:00+03:00",
       "caption": "it was about the printer.\n\n#memes #relatable #worklife #funny",
-      "status": "pending_review",
-      "approved_at": null,
-      "source": "work/posts/2026-12-06-batch-002/make_d06.py"
+      "status": "approved",
+      "approved_at": "2026-12-05T22:10:00+03:00",
+      "source": "work/posts/2026-12-06-batch-002/make_d06.py",
+      "approved_by": "Tunahan (chat, \"Approve all 3\")"
     },
     {
       "id": "S07",
@@ -476,9 +477,10 @@
       "media_type": "STORIES",
       "scheduled_at": "2026-12-06T16:00:00+03:00",
       "caption": "",
-      "status": "pending_review",
-      "approved_at": null,
-      "source": "work/posts/2026-12-06-batch-002/make_d06.py"
+      "status": "approved",
+      "approved_at": "2026-12-05T22:10:00+03:00",
+      "source": "work/posts/2026-12-06-batch-002/make_d06.py",
+      "approved_by": "Tunahan (chat, \"Approve all 3\")"
     },
     {
       "id": "R04",
@@ -486,9 +488,10 @@
       "media_type": "REELS",
       "scheduled_at": "2026-12-06T21:30:00+03:00",
       "caption": "Tokum demek bu evde geçerli bir cevap değil.\n\n#mizah #komik #türkmemes #misafir",
-      "status": "pending_review",
-      "approved_at": null,
-      "source": "work/posts/2026-12-06-batch-002/make_d06.py"
+      "status": "approved",
+      "approved_at": "2026-12-05T22:10:00+03:00",
+      "source": "work/posts/2026-12-06-batch-002/make_d06.py",
+      "approved_by": "Tunahan (chat, \"Approve all 3\")"
     }
   ]
 }
