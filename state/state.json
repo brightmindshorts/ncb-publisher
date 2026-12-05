@@ -45,6 +45,17 @@
       "container": "17907878469606736",
       "media_id": "18160707271522193",
       "published_at": "2026-12-05T21:39:31.922975+03:00"
+    },
+    "R03": {
+      "status": "creating",
+      "kind": "asset",
+      "media_type": "REELS",
+      "ig_user_id": "17841478202065070",
+      "caption": "it was a lovely party. i would like to go home now.\n\n#introvert #relatable #memes #socialbattery",
+      "scheduled_at": "2026-12-05T21:30:00+03:00",
+      "rendered_at": "2026-12-05T21:39:33.193076+03:00",
+      "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/80594fef38286e38500cc791b3df42c81159ceb9/assets/R03/reel.mp4",
+      "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/80594fef38286e38500cc791b3df42c81159ceb9/assets/R03/cover.jpg"
     }
   }
 }
