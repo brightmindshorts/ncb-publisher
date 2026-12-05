@@ -455,9 +455,10 @@
       "media_type": "STORIES",
       "scheduled_at": "2026-12-05T21:40:00+03:00",
       "caption": "",
-      "status": "pending_review",
-      "approved_at": null,
-      "source": "work/posts/2026-12-05-batch-001/s06_story.py"
+      "status": "approved",
+      "approved_at": "2026-12-05T21:50:00+03:00",
+      "source": "work/posts/2026-12-05-batch-001/s06_story.py",
+      "approved_by": "Tunahan (chat, \"Approve S06\")"
     }
   ]
 }
