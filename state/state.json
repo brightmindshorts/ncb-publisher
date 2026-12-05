@@ -61,14 +61,15 @@
       "published_at": "2026-12-05T21:41:08.333470+03:00"
     },
     "S06": {
-      "status": "creating",
+      "status": "container",
       "kind": "asset",
       "media_type": "STORIES",
       "ig_user_id": "17841478202065070",
       "caption": "",
       "scheduled_at": "2026-12-05T21:30:00+03:00",
       "rendered_at": "2026-12-05T21:41:09.659671+03:00",
-      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/4d0c9f7854c42204f7fe7d8312796c7ffc2f8d24/assets/S06/image.jpg"
+      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/4d0c9f7854c42204f7fe7d8312796c7ffc2f8d24/assets/S06/image.jpg",
+      "container": "17907878580606736"
     }
   }
 }
