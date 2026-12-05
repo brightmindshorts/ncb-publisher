@@ -9,7 +9,7 @@ Two kinds of queue items:
 Modes:
   preview  render the next approved form Reel into preview/<id>/ (no API call, no git)
   status   check token + account identity and print the queue state (no publish)
-  publish  resume any unfinished item, otherwise publish one due item (one item per run)
+  publish  resume any unfinished item, otherwise publish due items (up to ITEMS_PER_RUN per run)
   refresh  refresh the long-lived token and store it back as a repository secret
 
 Safety rules:
@@ -53,6 +53,7 @@ MEDIA = ROOT / "media"
 ASSETS = ROOT / "assets"
 FORM_REEL_EARLIEST_HOUR = 19
 MAX_PER_DAY = 4
+ITEMS_PER_RUN = 3
 TZ = ZoneInfo("Europe/Istanbul")
 API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v25.0")
 POLL_SECONDS, POLL_ATTEMPTS = 15, 40  # up to 10 minutes of video processing
@@ -372,7 +373,12 @@ def main() -> None:
         return
     if not env["GITHUB_REPOSITORY"]:
         raise SystemExit("publish needs GITHUB_REPOSITORY (set automatically in GitHub Actions)")
-    print(publish(api, git, queue, state, env))
+    # Up to ITEMS_PER_RUN due items per run (each still goes through every check in publish()).
+    for _ in range(ITEMS_PER_RUN):
+        msg = publish(api, git, queue, state, env)
+        print(msg, flush=True)
+        if not msg.endswith(": done"):
+            break
 
 
 if __name__ == "__main__":
