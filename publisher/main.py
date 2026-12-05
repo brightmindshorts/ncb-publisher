@@ -3,7 +3,7 @@
 Two kinds of queue items:
   form_reel  (default) Bureau form Reel rendered from the item spec; at most one per Istanbul day,
              never before 19:00 Istanbul time;
-  asset      a finished, approved file committed under assets/<id>/ (media_type IMAGE or REELS),
+  asset      a finished, approved file committed under assets/<id>/ (media_type IMAGE, REELS or STORIES),
              published once its scheduled_at time has passed.
 
 Modes:
@@ -52,7 +52,7 @@ STATE = ROOT / "state" / "state.json"
 MEDIA = ROOT / "media"
 ASSETS = ROOT / "assets"
 FORM_REEL_EARLIEST_HOUR = 19
-MAX_PER_DAY = 3
+MAX_PER_DAY = 4
 TZ = ZoneInfo("Europe/Istanbul")
 API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v25.0")
 POLL_SECONDS, POLL_ATTEMPTS = 15, 40  # up to 10 minutes of video processing
@@ -117,7 +117,7 @@ def asset_files(item: dict) -> dict:
     """Validate an asset item and return repo-relative paths of its files."""
     base = f"assets/{item['id']}"
     mt = item.get("media_type")
-    if mt == "IMAGE":
+    if mt in ("IMAGE", "STORIES"):
         files = {"image": f"{base}/image.jpg"}
     elif mt == "REELS":
         files = {"video": f"{base}/reel.mp4", "cover": f"{base}/cover.jpg"}
@@ -126,7 +126,7 @@ def asset_files(item: dict) -> dict:
     for rel in files.values():
         if not (ROOT / rel).is_file():
             raise StopForReview(f"{item['id']}: missing file {rel}")
-    if not item.get("caption") or len(item["caption"]) > 2200:
+    if mt != "STORIES" and (not item.get("caption") or len(item["caption"]) > 2200):
         raise StopForReview(f"{item['id']}: caption missing or longer than 2200 characters")
     datetime.fromisoformat(item["scheduled_at"])
     return files
@@ -231,6 +231,8 @@ def drive(api, git_fn, state: dict, item_id: str, entry: dict, now_fn, sleep=tim
         persist(f"{item_id}: creating container")
         if entry.get("media_type", "REELS") == "IMAGE":
             payload = {"image_url": entry["image_url"], "caption": entry["caption"]}
+        elif entry.get("media_type") == "STORIES":
+            payload = {"media_type": "STORIES", "image_url": entry["image_url"]}
         else:
             payload = {"media_type": "REELS", "video_url": entry["video_url"], "cover_url": entry["cover_url"],
                        "caption": entry["caption"], "share_to_feed": "true"}
@@ -284,7 +286,7 @@ def publish(api, git_fn, queue: dict, state: dict, env: dict, now_fn=lambda: dat
         sha = git_fn("rev-parse", "HEAD")
         raw = f"https://raw.githubusercontent.com/{env['GITHUB_REPOSITORY']}/{sha}"
         entry = {"status": "rendered", "kind": "asset", "media_type": asset["media_type"], "ig_user_id": env["IG_USER_ID"],
-                 "caption": asset["caption"], "scheduled_at": asset["scheduled_at"], "rendered_at": now.isoformat()}
+                 "caption": asset.get("caption", ""), "scheduled_at": asset["scheduled_at"], "rendered_at": now.isoformat()}
         entry.update({f"{k}_url": f"{raw}/{v}" for k, v in files.items()})
         state["entries"][asset["id"]] = entry
         entry = drive(api, git_fn, state, asset["id"], entry, now_fn, sleep)

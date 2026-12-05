@@ -346,12 +346,14 @@
       "id": "P01",
       "kind": "asset",
       "media_type": "IMAGE",
-      "scheduled_at": "2026-12-06T12:30:00+03:00",
+      "scheduled_at": "2026-12-05T21:40:00+03:00",
       "caption": "Beş dakika, anne biriminde ölçüldü.\n\n#mizah #komik #türkmemes #caps",
       "status": "approved",
       "approved_at": "2026-12-05T21:40:00+03:00",
       "approved_by": "Tunahan (chat, \"Approve all 9\")",
-      "source": "content-plan batch-001 v1.1"
+      "source": "content-plan batch-001 v1.1",
+      "rescheduled_from": "2026-12-06T12:30:00+03:00",
+      "rescheduled_by": "Tunahan (chat, \"bugün 1 reels 1 gönderi 1 hikaye ... yükle\")"
     },
     {
       "id": "P02",
@@ -401,13 +403,15 @@
       "id": "R03",
       "kind": "asset",
       "media_type": "REELS",
-      "scheduled_at": "2026-12-06T21:30:00+03:00",
+      "scheduled_at": "2026-12-05T21:40:00+03:00",
       "caption": "it was a lovely party. i would like to go home now.\n\n#introvert #relatable #memes #socialbattery",
       "status": "approved",
       "approved_at": "2026-12-05T21:55:00+03:00",
       "media_approved_at": "2026-12-05T21:40:00+03:00",
       "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
-      "source": "content-plan batch-001 v1.1"
+      "source": "content-plan batch-001 v1.1",
+      "rescheduled_from": "2026-12-06T21:30:00+03:00",
+      "rescheduled_by": "Tunahan (chat, \"bugün 1 reels 1 gönderi 1 hikaye ... yükle\")"
     },
     {
       "id": "R05",
@@ -444,6 +448,16 @@
       "media_approved_at": "2026-12-05T21:40:00+03:00",
       "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
       "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "S06",
+      "kind": "asset",
+      "media_type": "STORIES",
+      "scheduled_at": "2026-12-05T21:40:00+03:00",
+      "caption": "",
+      "status": "pending_review",
+      "approved_at": null,
+      "source": "work/posts/2026-12-05-batch-001/s06_story.py"
     }
   ]
 }

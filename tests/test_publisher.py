@@ -203,7 +203,7 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(state["entries"], {})
 
     def test_daily_limit(self):
-        items = [self.asset(i, "2026-11-30T10:00:00+03:00") for i in range(1, 5)]
+        items = [self.asset(i, "2026-11-30T10:00:00+03:00") for i in range(1, 7)]
         state = {"entries": {}}
         api = FakeAPI()
         with self.with_files(*items):
@@ -216,6 +216,16 @@ class PublisherTests(unittest.TestCase):
         with mock.patch.object(pm, "ROOT", Path(self.tmp.name)):
             with self.assertRaises(pm.StopForReview):
                 self.run_publish({"items": [a]}, {"entries": {}}, FakeAPI())
+
+    def test_story_asset_published_without_caption(self):
+        a = self.asset(1, "2026-11-30T12:30:00+03:00", mt="STORIES")
+        del a["caption"]
+        state = {"entries": {}}
+        api = FakeAPI()
+        with self.with_files(a):
+            self.run_publish({"items": [a]}, state, api)
+        self.assertEqual(state["entries"]["A01"]["status"], "done")
+        self.assertTrue(state["entries"]["A01"]["image_url"].endswith("/assets/A01/image.jpg"))
 
 
 class QueueFileTests(unittest.TestCase):
