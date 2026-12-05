@@ -341,6 +341,109 @@
       "footer": "Context: unavailable.",
       "caption": "Form NCB-014: \"something light\" approved.\nThe salad arrived with fries, dessert and a strong sense of balance.\n\n#relatable #foodie #funnymemes #nocontext",
       "approved_by": "Tunahan (chat, \"Approve all 10\")"
+    },
+    {
+      "id": "P01",
+      "kind": "asset",
+      "media_type": "IMAGE",
+      "scheduled_at": "2026-12-06T12:30:00+03:00",
+      "caption": "Beş dakika, anne biriminde ölçüldü.\n\n#mizah #komik #türkmemes #caps",
+      "status": "approved",
+      "approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\")",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "P02",
+      "kind": "asset",
+      "media_type": "IMAGE",
+      "scheduled_at": "2026-12-07T12:30:00+03:00",
+      "caption": "it was funny. internally.\n\n#memes #relatable #introvert #funny",
+      "status": "approved",
+      "approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\")",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "P03",
+      "kind": "asset",
+      "media_type": "IMAGE",
+      "scheduled_at": "2026-12-09T12:30:00+03:00",
+      "caption": "we said goodbye 400 meters ago\n\n#memes #relatable #introvert #funny",
+      "status": "approved",
+      "approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\")",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "P04",
+      "kind": "asset",
+      "media_type": "IMAGE",
+      "scheduled_at": "2026-12-10T12:30:00+03:00",
+      "caption": "Kızmadım. Sadece dosya açtım.\n\n#mizah #komik #türkmemes #caps",
+      "status": "approved",
+      "approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\")",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "P05",
+      "kind": "asset",
+      "media_type": "IMAGE",
+      "scheduled_at": "2026-12-11T12:30:00+03:00",
+      "caption": "offense pre-loaded. continue.\n\n#memes #relatable #introvert #funny",
+      "status": "approved",
+      "approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\")",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "R03",
+      "kind": "asset",
+      "media_type": "REELS",
+      "scheduled_at": "2026-12-06T21:30:00+03:00",
+      "caption": "it was a lovely party. i would like to go home now.\n\n#introvert #relatable #memes #socialbattery",
+      "status": "awaiting_caption_approval",
+      "approved_at": null,
+      "media_approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "R05",
+      "kind": "asset",
+      "media_type": "REELS",
+      "scheduled_at": "2026-12-08T21:30:00+03:00",
+      "caption": "\"out for delivery\" means i live by the door now.\n\n#relatable #memes #funny #onlineshopping",
+      "status": "awaiting_caption_approval",
+      "approved_at": null,
+      "media_approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "R01",
+      "kind": "asset",
+      "media_type": "REELS",
+      "scheduled_at": "2026-12-10T21:30:00+03:00",
+      "caption": "rehearsed it 14 times. delivered one word.\n\n#relatable #introvert #memes #coffee",
+      "status": "awaiting_caption_approval",
+      "approved_at": null,
+      "media_approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "source": "content-plan batch-001 v1.1"
+    },
+    {
+      "id": "R02",
+      "kind": "asset",
+      "media_type": "REELS",
+      "scheduled_at": "2026-12-12T21:30:00+03:00",
+      "caption": "Müsait bir yer hiç olmadı zaten.\n\n#mizah #komik #dolmuş #türkmemes",
+      "status": "awaiting_caption_approval",
+      "approved_at": null,
+      "media_approved_at": "2026-12-05T21:40:00+03:00",
+      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "source": "content-plan batch-001 v1.1"
     }
   ]
 }

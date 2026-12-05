@@ -1,9 +1,11 @@
-name: Publish approved Reel
+name: Publish approved content
 
 on:
   schedule:
-    # 16:07 UTC = 19:07 Europe/Istanbul, once a day. The publisher itself enforces max 1/day.
-    - cron: "7 16 * * *"
+    # Every hour at :07. GitHub may delay or skip scheduled runs, so hourly runs keep the
+    # schedule close. The publisher decides what is due: asset items after their scheduled_at,
+    # one Bureau form Reel per day from 19:00 Istanbul, one item per run, max 3 per day.
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       mode:

@@ -143,6 +143,80 @@ class PublisherTests(unittest.TestCase):
     def test_empty_queue(self):
         self.assertIn("no approved items", self.run_publish({"items": [item(5, "pending_review")]}, {"entries": {}}, FakeAPI()))
 
+    # ---- scheduled asset items -------------------------------------------------
+    def asset(self, i, when, mt="IMAGE", status="approved"):
+        return {"id": f"A{i:02d}", "kind": "asset", "media_type": mt, "status": status,
+                "approved_at": "2026-12-05T21:00:00+03:00" if status == "approved" else None,
+                "scheduled_at": when, "caption": f"asset caption {i}"}
+
+    def with_files(self, *items):
+        root = Path(self.tmp.name)
+        for it in items:
+            d = root / "assets" / it["id"]
+            d.mkdir(parents=True, exist_ok=True)
+            for name in ("image.jpg", "reel.mp4", "cover.jpg"):
+                (d / name).write_bytes(b"x")
+        return mock.patch.object(pm, "ROOT", root)
+
+    def test_due_image_asset_is_published_with_image_url(self):
+        a = self.asset(1, "2026-11-30T12:30:00+03:00")
+        state = {"entries": {}}
+        api = FakeAPI()
+        with self.with_files(a):
+            self.run_publish({"items": [a]}, state, api)
+        e = state["entries"]["A01"]
+        self.assertEqual((e["status"], e["kind"], e["media_type"]), ("done", "asset", "IMAGE"))
+        self.assertEqual(e["image_url"], "https://raw.githubusercontent.com/owner/repo/deadbeef/assets/A01/image.jpg")
+
+    def test_asset_not_published_before_scheduled_time(self):
+        a = self.asset(1, "2026-11-30T21:30:00+03:00")
+        state = {"entries": {}}
+        api = FakeAPI()
+        with self.with_files(a):
+            self.run_publish({"items": [a]}, state, api)
+        self.assertNotIn("A01", state["entries"])
+        self.assertEqual(api.published(), [])
+
+    def test_unapproved_asset_is_never_published(self):
+        a = self.asset(1, "2026-11-30T12:00:00+03:00", status="awaiting_caption_approval")
+        state = {"entries": {}}
+        with self.with_files(a):
+            self.run_publish({"items": [a]}, state, FakeAPI())
+        self.assertNotIn("A01", state["entries"])
+
+    def test_asset_and_form_reel_share_a_day_but_one_item_per_run(self):
+        a = self.asset(1, "2026-11-30T12:30:00+03:00", mt="REELS")
+        queue = {"items": [item(6), a]}
+        state = {"entries": {}}
+        api = FakeAPI()
+        with self.with_files(a):
+            self.assertIn("A01", self.run_publish(queue, state, api))
+            self.assertIn("NCB-006", self.run_publish(queue, state, api))
+        self.assertTrue(state["entries"]["A01"]["video_url"].endswith("/assets/A01/reel.mp4"))
+        self.assertEqual(len(api.published()), 2)
+
+    def test_form_reel_waits_for_evening_slot(self):
+        self.now = lambda: datetime(2026, 11, 30, 12, 7, tzinfo=TZ)
+        state = {"entries": {}}
+        msg = self.run_publish({"items": [item(6)]}, state, FakeAPI())
+        self.assertIn("slot opens", msg)
+        self.assertEqual(state["entries"], {})
+
+    def test_daily_limit(self):
+        items = [self.asset(i, "2026-11-30T10:00:00+03:00") for i in range(1, 5)]
+        state = {"entries": {}}
+        api = FakeAPI()
+        with self.with_files(*items):
+            for _ in range(5):
+                self.run_publish({"items": items}, state, api)
+        self.assertEqual(len(api.published()), pm.MAX_PER_DAY)
+
+    def test_missing_asset_file_stops(self):
+        a = self.asset(1, "2026-11-30T12:30:00+03:00")
+        with mock.patch.object(pm, "ROOT", Path(self.tmp.name)):
+            with self.assertRaises(pm.StopForReview):
+                self.run_publish({"items": [a]}, {"entries": {}}, FakeAPI())
+
 
 class QueueFileTests(unittest.TestCase):
     def test_queue_items_render_cleanly(self):
@@ -152,8 +226,11 @@ class QueueFileTests(unittest.TestCase):
         ids = [i["id"] for i in queue["items"]]
         self.assertEqual(len(ids), len(set(ids)), "duplicate ids in queue")
         for it in queue["items"]:
-            validate(copy.deepcopy(it))
-            self.assertIn(it["status"], ("pending_review", "approved", "rejected"))
+            if pm.kind(it) == "asset":
+                pm.asset_files(it)  # files present, media type and caption valid
+            else:
+                validate(copy.deepcopy(it))
+            self.assertIn(it["status"], ("pending_review", "approved", "rejected", "awaiting_caption_approval"))
             if it["status"] == "approved":
                 self.assertTrue(it["approved_at"])
 

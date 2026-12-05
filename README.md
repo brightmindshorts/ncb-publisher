@@ -17,7 +17,8 @@ queue/queue.json (approved items) ──► GitHub Actions 19:07 TR daily
 | Rule | Behaviour |
 |---|---|
 | Approval | Only items with `"status": "approved"` and `approved_at` are published |
-| Rate | At most one publication per Europe/Istanbul day |
+| Schedule | Asset items (`"kind": "asset"`, files in `assets/<id>/`) only after their `scheduled_at`; Bureau form Reels from 19:00 Istanbul |
+| Rate | One item per run, one form Reel per Europe/Istanbul day, max 3 publications per day |
 | Identity | Token must belong to `IG_USER_ID` / `IG_USERNAME` or nothing is written |
 | Interrupted container creation | Retried (a container alone never publishes) |
 | Container ERROR/EXPIRED | Recreated once, then the run stops for review |
@@ -44,6 +45,8 @@ queue/queue.json (approved items) ──► GitHub Actions 19:07 TR daily
 ## Daily operation
 
 - Approving content = changing `status` to `approved` and setting `approved_at` in `queue/queue.json`.
+- Finished posts/Reels: put `image.jpg` (IMAGE) or `reel.mp4` + `cover.jpg` (REELS) in `assets/<id>/` and add an item
+  with `"kind": "asset"`, `media_type`, `scheduled_at` (ISO with +03:00) and `caption`. The workflow runs hourly.
 - The token is refreshed automatically on the 10th and 25th of each month (needs `GH_SECRETS_TOKEN`).
 - If a run prints `STOPPED FOR REVIEW`, check Instagram before re-running.
 

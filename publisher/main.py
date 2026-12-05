@@ -1,14 +1,21 @@
-"""Approved-queue Reels publisher for @nocontextbureau (Instagram API with Instagram Login).
+"""Approved-queue publisher for @nocontextbureau (Instagram API with Instagram Login).
+
+Two kinds of queue items:
+  form_reel  (default) Bureau form Reel rendered from the item spec; at most one per Istanbul day,
+             never before 19:00 Istanbul time;
+  asset      a finished, approved file committed under assets/<id>/ (media_type IMAGE or REELS),
+             published once its scheduled_at time has passed.
 
 Modes:
-  preview  render the next approved item into preview/<id>/ (no API call, no git)
+  preview  render the next approved form Reel into preview/<id>/ (no API call, no git)
   status   check token + account identity and print the queue state (no publish)
-  publish  resume any unfinished item, otherwise publish the next approved item (max 1/day)
+  publish  resume any unfinished item, otherwise publish one due item (one item per run)
   refresh  refresh the long-lived token and store it back as a repository secret
 
 Safety rules:
   - only items with status "approved" AND approved_at are published;
-  - one publication per Europe/Istanbul calendar day;
+  - one form Reel per Europe/Istanbul day and at most MAX_PER_DAY publications per day in total;
+  - an asset item is never published before its scheduled_at;
   - creating a media container never publishes, so an interrupted creation is retried;
   - a "publishing" record whose result is uncertain is never retried blindly: the container
     status is checked and, if it is not PUBLISHED, the run stops for a human to look;
@@ -43,6 +50,9 @@ def render_reel(item: dict, out_dir: Path) -> dict:
 QUEUE = ROOT / "queue" / "queue.json"
 STATE = ROOT / "state" / "state.json"
 MEDIA = ROOT / "media"
+ASSETS = ROOT / "assets"
+FORM_REEL_EARLIEST_HOUR = 19
+MAX_PER_DAY = 3
 TZ = ZoneInfo("Europe/Istanbul")
 API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v25.0")
 POLL_SECONDS, POLL_ATTEMPTS = 15, 40  # up to 10 minutes of video processing
@@ -65,20 +75,61 @@ def save_state(state: dict) -> None:
     STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def kind(obj: dict) -> str:
+    return obj.get("kind", "form_reel")
+
+
+def is_approved(item: dict) -> bool:
+    return item.get("status") == "approved" and bool(item.get("approved_at"))
+
+
 def next_approved(queue: dict, state: dict) -> dict | None:
+    """Next approved Bureau form Reel (asset items are handled by next_due_asset)."""
     used = set(state["entries"])
     for item in queue["items"]:
-        if item.get("status") == "approved" and item.get("approved_at") and item["id"] not in used:
+        if kind(item) == "form_reel" and is_approved(item) and item["id"] not in used:
             return item
     return None
 
 
-def published_today(state: dict, now: datetime) -> str | None:
+def next_due_asset(queue: dict, state: dict, now: datetime) -> dict | None:
+    used = set(state["entries"])
+    due = [i for i in queue["items"]
+           if kind(i) == "asset" and is_approved(i) and i["id"] not in used
+           and datetime.fromisoformat(i["scheduled_at"]) <= now]
+    return min(due, key=lambda i: datetime.fromisoformat(i["scheduled_at"])) if due else None
+
+
+def published_on_day(state: dict, now: datetime, which: str | None = None) -> list[str]:
     today = now.astimezone(TZ).date().isoformat()
-    for item_id, e in state["entries"].items():
-        if e.get("status") == "done" and (e.get("published_at") or "")[:10] == today:
-            return item_id
-    return None
+    return [item_id for item_id, e in state["entries"].items()
+            if e.get("status") == "done" and (e.get("published_at") or "")[:10] == today
+            and (which is None or kind(e) == which)]
+
+
+def published_today(state: dict, now: datetime) -> str | None:
+    """Form Reel already published today (the one-per-day Bureau slot)."""
+    done = published_on_day(state, now, "form_reel")
+    return done[0] if done else None
+
+
+def asset_files(item: dict) -> dict:
+    """Validate an asset item and return repo-relative paths of its files."""
+    base = f"assets/{item['id']}"
+    mt = item.get("media_type")
+    if mt == "IMAGE":
+        files = {"image": f"{base}/image.jpg"}
+    elif mt == "REELS":
+        files = {"video": f"{base}/reel.mp4", "cover": f"{base}/cover.jpg"}
+    else:
+        raise StopForReview(f"{item['id']}: unsupported media_type {mt!r}")
+    for rel in files.values():
+        if not (ROOT / rel).is_file():
+            raise StopForReview(f"{item['id']}: missing file {rel}")
+    if not item.get("caption") or len(item["caption"]) > 2200:
+        raise StopForReview(f"{item['id']}: caption missing or longer than 2200 characters")
+    datetime.fromisoformat(item["scheduled_at"])
+    return files
 
 
 def unfinished(state: dict) -> tuple[str, dict] | None:
@@ -178,13 +229,12 @@ def drive(api, git_fn, state: dict, item_id: str, entry: dict, now_fn, sleep=tim
             entry["retries"] = entry.get("retries", 0) + 1
         entry["status"] = "creating"
         persist(f"{item_id}: creating container")
-        res = api(f"{entry['ig_user_id']}/media", {
-            "media_type": "REELS",
-            "video_url": entry["video_url"],
-            "cover_url": entry["cover_url"],
-            "caption": entry["caption"],
-            "share_to_feed": "true",
-        })
+        if entry.get("media_type", "REELS") == "IMAGE":
+            payload = {"image_url": entry["image_url"], "caption": entry["caption"]}
+        else:
+            payload = {"media_type": "REELS", "video_url": entry["video_url"], "cover_url": entry["cover_url"],
+                       "caption": entry["caption"], "share_to_feed": "true"}
+        res = api(f"{entry['ig_user_id']}/media", payload)
         if not res.get("id"):
             raise RuntimeError(f"{item_id}: no container id returned")
         entry.update(status="container", container=res["id"])
@@ -223,12 +273,31 @@ def publish(api, git_fn, queue: dict, state: dict, env: dict, now_fn=lambda: dat
         item_id, entry = pending
         drive(api, git_fn, state, item_id, entry, now_fn, sleep)
         return f"resumed {item_id}: {entry['status']}"
-    already = published_today(state, now_fn())
+    now = now_fn()
+    today = published_on_day(state, now)
+    if len(today) >= MAX_PER_DAY:
+        return f"daily limit of {MAX_PER_DAY} reached ({', '.join(today)}); nothing to do"
+
+    asset = next_due_asset(queue, state, now)
+    if asset is not None:
+        files = asset_files(asset)
+        sha = git_fn("rev-parse", "HEAD")
+        raw = f"https://raw.githubusercontent.com/{env['GITHUB_REPOSITORY']}/{sha}"
+        entry = {"status": "rendered", "kind": "asset", "media_type": asset["media_type"], "ig_user_id": env["IG_USER_ID"],
+                 "caption": asset["caption"], "scheduled_at": asset["scheduled_at"], "rendered_at": now.isoformat()}
+        entry.update({f"{k}_url": f"{raw}/{v}" for k, v in files.items()})
+        state["entries"][asset["id"]] = entry
+        entry = drive(api, git_fn, state, asset["id"], entry, now_fn, sleep)
+        return f"{asset['id']}: {entry['status']}"
+
+    if now.astimezone(TZ).hour < FORM_REEL_EARLIEST_HOUR:
+        return f"no asset due; form Reel slot opens at {FORM_REEL_EARLIEST_HOUR}:00 Istanbul time"
+    already = published_today(state, now)
     if already:
-        return f"already published today ({already}); nothing to do"
+        return f"form Reel already published today ({already}); nothing to do"
     item = next_approved(queue, state)
     if item is None:
-        return "no approved items left in the queue"
+        return "no approved items due"
 
     out = MEDIA / item["id"]
     render_reel(item, out)
@@ -236,6 +305,7 @@ def publish(api, git_fn, queue: dict, state: dict, env: dict, now_fn=lambda: dat
     raw = f"https://raw.githubusercontent.com/{env['GITHUB_REPOSITORY']}/{sha}/media/{item['id']}"
     state["entries"][item["id"]] = {
         "status": "rendered",
+        "kind": "form_reel",
         "ig_user_id": env["IG_USER_ID"],
         "video_url": f"{raw}/reel.mp4",
         "cover_url": f"{raw}/cover.jpg",
@@ -287,7 +357,10 @@ def main() -> None:
 
     if args.mode == "status":
         me = check_account(api, env["IG_USER_ID"], env["IG_USERNAME"])
-        approved = [i["id"] for i in queue["items"] if i.get("status") == "approved" and i["id"] not in state["entries"]]
+        approved = [i["id"] for i in queue["items"] if is_approved(i) and i["id"] not in state["entries"]]
+        for i in queue["items"]:
+            if kind(i) == "asset" and is_approved(i):
+                asset_files(i)
         print(f"Account OK: @{me['username']} ({me.get('account_type')}). Approved & unpublished: {approved or 'none'}")
         return
     if args.mode == "refresh":
