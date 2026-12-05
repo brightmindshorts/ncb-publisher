@@ -403,10 +403,10 @@
       "media_type": "REELS",
       "scheduled_at": "2026-12-06T21:30:00+03:00",
       "caption": "it was a lovely party. i would like to go home now.\n\n#introvert #relatable #memes #socialbattery",
-      "status": "awaiting_caption_approval",
-      "approved_at": null,
+      "status": "approved",
+      "approved_at": "2026-12-05T21:55:00+03:00",
       "media_approved_at": "2026-12-05T21:40:00+03:00",
-      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
       "source": "content-plan batch-001 v1.1"
     },
     {
@@ -415,10 +415,10 @@
       "media_type": "REELS",
       "scheduled_at": "2026-12-08T21:30:00+03:00",
       "caption": "\"out for delivery\" means i live by the door now.\n\n#relatable #memes #funny #onlineshopping",
-      "status": "awaiting_caption_approval",
-      "approved_at": null,
+      "status": "approved",
+      "approved_at": "2026-12-05T21:55:00+03:00",
       "media_approved_at": "2026-12-05T21:40:00+03:00",
-      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
       "source": "content-plan batch-001 v1.1"
     },
     {
@@ -427,10 +427,10 @@
       "media_type": "REELS",
       "scheduled_at": "2026-12-10T21:30:00+03:00",
       "caption": "rehearsed it 14 times. delivered one word.\n\n#relatable #introvert #memes #coffee",
-      "status": "awaiting_caption_approval",
-      "approved_at": null,
+      "status": "approved",
+      "approved_at": "2026-12-05T21:55:00+03:00",
       "media_approved_at": "2026-12-05T21:40:00+03:00",
-      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
       "source": "content-plan batch-001 v1.1"
     },
     {
@@ -439,10 +439,10 @@
       "media_type": "REELS",
       "scheduled_at": "2026-12-12T21:30:00+03:00",
       "caption": "Müsait bir yer hiç olmadı zaten.\n\n#mizah #komik #dolmuş #türkmemes",
-      "status": "awaiting_caption_approval",
-      "approved_at": null,
+      "status": "approved",
+      "approved_at": "2026-12-05T21:55:00+03:00",
       "media_approved_at": "2026-12-05T21:40:00+03:00",
-      "approved_by": "Tunahan (chat, \"Approve all 9\") (media only; caption drafted after approval)",
+      "approved_by": "Tunahan (chat, \"Approve all 9\" for media; \"Approve captions\" for captions)",
       "source": "content-plan batch-001 v1.1"
     }
   ]
