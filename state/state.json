@@ -87,7 +87,7 @@
       "published_at": "2026-12-06T20:50:06.279683+03:00"
     },
     "S07": {
-      "status": "publishing",
+      "status": "done",
       "kind": "asset",
       "media_type": "STORIES",
       "ig_user_id": "17841478202065070",
@@ -95,7 +95,9 @@
       "scheduled_at": "2026-12-06T16:00:00+03:00",
       "rendered_at": "2026-12-06T20:50:07.778488+03:00",
       "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/622b2c24520aef9c038beb3389991dd472e4b1b7/assets/S07/image.jpg",
-      "container": "17908008276606736"
+      "container": "17908008276606736",
+      "media_id": "18438585991147142",
+      "published_at": "2026-12-06T20:50:19.193381+03:00"
     }
   }
 }
