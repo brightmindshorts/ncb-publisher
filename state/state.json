@@ -100,7 +100,7 @@
       "published_at": "2026-12-06T20:50:19.193381+03:00"
     },
     "NCB-008": {
-      "status": "container",
+      "status": "publishing",
       "kind": "form_reel",
       "ig_user_id": "17841478202065070",
       "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/6445cbc58d4d20aa30230f56a2c618e6e72e3554/media/NCB-008/reel.mp4",
