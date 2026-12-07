@@ -126,14 +126,15 @@
       "published_at": "2026-12-06T23:24:56.179362+03:00"
     },
     "P02": {
-      "status": "creating",
+      "status": "container",
       "kind": "asset",
       "media_type": "IMAGE",
       "ig_user_id": "17841478202065070",
       "caption": "it was funny. internally.\n\n#memes #relatable #introvert #funny",
       "scheduled_at": "2026-12-07T12:30:00+03:00",
       "rendered_at": "2026-12-07T12:44:27.539757+03:00",
-      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/366e92783c0f79fd65dba6db45e290a0458ebaca/assets/P02/image.jpg"
+      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/366e92783c0f79fd65dba6db45e290a0458ebaca/assets/P02/image.jpg",
+      "container": "17908078620606736"
     }
   }
 }
