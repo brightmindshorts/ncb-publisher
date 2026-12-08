@@ -57,7 +57,7 @@ class PublisherTests(unittest.TestCase):
         ]
         for p in self.patches:
             p.start()
-        self.now = lambda: datetime(2026, 11, 30, 19, 7, tzinfo=TZ)
+        self.now = lambda: datetime(2026, 11, 30, 22, 7, tzinfo=TZ)
 
     def tearDown(self):
         for p in self.patches:
@@ -169,7 +169,7 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(e["image_url"], "https://raw.githubusercontent.com/owner/repo/deadbeef/assets/A01/image.jpg")
 
     def test_asset_not_published_before_scheduled_time(self):
-        a = self.asset(1, "2026-11-30T21:30:00+03:00")
+        a = self.asset(1, "2026-11-30T23:30:00+03:00")
         state = {"entries": {}}
         api = FakeAPI()
         with self.with_files(a):

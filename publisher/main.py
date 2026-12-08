@@ -2,7 +2,7 @@
 
 Two kinds of queue items:
   form_reel  (default) Bureau form Reel rendered from the item spec; at most one per Istanbul day,
-             never before 19:00 Istanbul time;
+             never before 22:00 Istanbul time;
   asset      a finished, approved file committed under assets/<id>/ (media_type IMAGE, REELS or STORIES),
              published once its scheduled_at time has passed.
 
@@ -51,7 +51,7 @@ QUEUE = ROOT / "queue" / "queue.json"
 STATE = ROOT / "state" / "state.json"
 MEDIA = ROOT / "media"
 ASSETS = ROOT / "assets"
-FORM_REEL_EARLIEST_HOUR = 19
+FORM_REEL_EARLIEST_HOUR = 22
 MAX_PER_DAY = 4
 ITEMS_PER_RUN = 3
 TZ = ZoneInfo("Europe/Istanbul")

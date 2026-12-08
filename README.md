@@ -17,7 +17,7 @@ queue/queue.json (approved items) ──► GitHub Actions 19:07 TR daily
 | Rule | Behaviour |
 |---|---|
 | Approval | Only items with `"status": "approved"` and `approved_at` are published |
-| Schedule | Asset items (`"kind": "asset"`, files in `assets/<id>/`) only after their `scheduled_at`; Bureau form Reels from 19:00 Istanbul |
+| Schedule | Asset items (`"kind": "asset"`, files in `assets/<id>/`) only after their `scheduled_at`; Bureau form Reels from 22:00 Istanbul |
 | Rate | One item per run, one form Reel per Europe/Istanbul day, max 3 publications per day |
 | Identity | Token must belong to `IG_USER_ID` / `IG_USERNAME` or nothing is written |
 | Interrupted container creation | Retried (a container alone never publishes) |
