@@ -139,7 +139,7 @@
       "published_at": "2026-12-07T12:44:41.508764+03:00"
     },
     "R05": {
-      "status": "publishing",
+      "status": "done",
       "kind": "asset",
       "media_type": "REELS",
       "ig_user_id": "17841478202065070",
@@ -148,7 +148,9 @@
       "rendered_at": "2026-12-08T22:42:04.038674+03:00",
       "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/0650c9754c05bd1ce4ebce324ea5c35a2d522d12/assets/R05/reel.mp4",
       "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/0650c9754c05bd1ce4ebce324ea5c35a2d522d12/assets/R05/cover.jpg",
-      "container": "17908261695606736"
+      "container": "17908261695606736",
+      "media_id": "17892945168475588",
+      "published_at": "2026-12-08T22:43:48.281886+03:00"
     }
   }
 }
