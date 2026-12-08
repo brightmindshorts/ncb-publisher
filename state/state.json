@@ -137,6 +137,17 @@
       "container": "17908078620606736",
       "media_id": "17923520235544137",
       "published_at": "2026-12-07T12:44:41.508764+03:00"
+    },
+    "R05": {
+      "status": "creating",
+      "kind": "asset",
+      "media_type": "REELS",
+      "ig_user_id": "17841478202065070",
+      "caption": "\"out for delivery\" means i live by the door now.\n\n#relatable #memes #funny #onlineshopping",
+      "scheduled_at": "2026-12-08T21:30:00+03:00",
+      "rendered_at": "2026-12-08T22:42:04.038674+03:00",
+      "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/0650c9754c05bd1ce4ebce324ea5c35a2d522d12/assets/R05/reel.mp4",
+      "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/0650c9754c05bd1ce4ebce324ea5c35a2d522d12/assets/R05/cover.jpg"
     }
   }
 }
