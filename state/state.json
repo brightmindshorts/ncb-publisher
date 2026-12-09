@@ -165,7 +165,7 @@
       "published_at": "2026-12-08T22:45:08.274056+03:00"
     },
     "P03": {
-      "status": "publishing",
+      "status": "done",
       "kind": "asset",
       "media_type": "IMAGE",
       "ig_user_id": "17841478202065070",
@@ -173,7 +173,9 @@
       "scheduled_at": "2026-12-09T22:00:00+03:00",
       "rendered_at": "2026-12-10T02:23:45.100185+03:00",
       "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/e76a76f269e1d6fa981b6746d4e757a4690b21d2/assets/P03/image.jpg",
-      "container": "17908402374606736"
+      "container": "17908402374606736",
+      "media_id": "17984034114070163",
+      "published_at": "2026-12-10T02:23:57.186011+03:00"
     }
   }
 }
