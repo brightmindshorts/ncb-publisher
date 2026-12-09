@@ -165,14 +165,15 @@
       "published_at": "2026-12-08T22:45:08.274056+03:00"
     },
     "P03": {
-      "status": "creating",
+      "status": "container",
       "kind": "asset",
       "media_type": "IMAGE",
       "ig_user_id": "17841478202065070",
       "caption": "we said goodbye 400 meters ago\n\n#memes #relatable #introvert #funny",
       "scheduled_at": "2026-12-09T22:00:00+03:00",
       "rendered_at": "2026-12-10T02:23:45.100185+03:00",
-      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/e76a76f269e1d6fa981b6746d4e757a4690b21d2/assets/P03/image.jpg"
+      "image_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/e76a76f269e1d6fa981b6746d4e757a4690b21d2/assets/P03/image.jpg",
+      "container": "17908402374606736"
     }
   }
 }
