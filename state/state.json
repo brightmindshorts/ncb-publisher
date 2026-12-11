@@ -178,7 +178,7 @@
       "published_at": "2026-12-10T02:23:57.186011+03:00"
     },
     "P04": {
-      "status": "container",
+      "status": "publishing",
       "kind": "asset",
       "media_type": "IMAGE",
       "ig_user_id": "17841478202065070",
