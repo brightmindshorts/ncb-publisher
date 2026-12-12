@@ -205,7 +205,7 @@
       "published_at": "2026-12-11T10:37:17.020903+03:00"
     },
     "P05": {
-      "status": "container",
+      "status": "publishing",
       "kind": "asset",
       "media_type": "IMAGE",
       "ig_user_id": "17841478202065070",
