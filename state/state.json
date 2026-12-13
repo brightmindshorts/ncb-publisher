@@ -218,7 +218,7 @@
       "published_at": "2026-12-12T04:27:38.639412+03:00"
     },
     "R02": {
-      "status": "container",
+      "status": "publishing",
       "kind": "asset",
       "media_type": "REELS",
       "ig_user_id": "17841478202065070",
