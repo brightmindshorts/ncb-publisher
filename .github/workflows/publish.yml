@@ -1,11 +1,12 @@
 name: Publish approved content
 
 on:
-  schedule:
+  # PAUSED 2026-12-13 (Tunahan): automatic publishing stopped. To resume, uncomment the two lines below.
+  # schedule:
     # Every hour at :07. GitHub may delay or skip scheduled runs, so hourly runs keep the
     # schedule close. The publisher decides what is due: asset items after their scheduled_at,
     # one Bureau form Reel per day from 22:00 Istanbul, one item per run, max 3 per day.
-    - cron: "7 * * * *"
+  #   - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       mode:
