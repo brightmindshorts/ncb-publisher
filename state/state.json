@@ -216,6 +216,17 @@
       "container": "17908680087606736",
       "media_id": "18011647152006820",
       "published_at": "2026-12-12T04:27:38.639412+03:00"
+    },
+    "R02": {
+      "status": "creating",
+      "kind": "asset",
+      "media_type": "REELS",
+      "ig_user_id": "17841478202065070",
+      "caption": "Müsait bir yer hiç olmadı zaten.\n\n#mizah #komik #dolmuş #türkmemes",
+      "scheduled_at": "2026-12-12T22:00:00+03:00",
+      "rendered_at": "2026-12-13T09:50:36.968727+03:00",
+      "video_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/a44635d0869d39b9cc08e4ead2a800a9a7ab853a/assets/R02/reel.mp4",
+      "cover_url": "https://raw.githubusercontent.com/brightmindshorts/ncb-publisher/a44635d0869d39b9cc08e4ead2a800a9a7ab853a/assets/R02/cover.jpg"
     }
   }
 }
